@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONGDOODI - BRAKE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="brakePage">
+
+<nav class="top-menu">
+    <a class="menu-btn" data-page="webPage" href="link.html#webPage">LINK WEB</a>
+    <a class="menu-btn" data-page="brakePage" href="link.html#brakePage">BRAKE</a>
+    <a class="menu-btn" data-page="FreeGame" href="link.html#FreeGame">GAME X5</a>
+    <a class="menu-btn" data-page="stepover" href="link.html#stepover">STEP OVER</a>
+    <a class="menu-btn" data-page="Baccarat" href="link.html#Baccarat">BACCARAT 3 CARD</a>
+    <a class="menu-btn" data-page="Baccarat2" href="link.html#Baccarat2">BACCARAT LOSE 1</a>
+    <a class="menu-btn" data-page="Baccarat3" href="link.html#Baccarat3">BACCARAT 10 STEAK</a>
+    <a class="menu-btn" data-page="COMMISSION" href="link.html#COMMISSION">COMMISSION & LOSSES</a>
+</nav>
+
+<main class="container">
+<div id="brakePage">
+<div class="layout">
+<!-- ==========================
+             ช่องที่ 1 : ช่องกรอก
+        ========================== -->
+<section class="card">
+<p class="eyebrow">
+                LONGDOODI
+            </p>
+<h1>
+                BRAKE
+            </h1>
+<div class="form-group">
+<label>
+                    ชื่อพนักงาน
+                </label>
+<input id="Username" placeholder="กรอกชื่อพนักงาน" type="text"/>
+<label>
+                    ตำแหน่ง
+                </label>
+<select id="position">
+<option value="">
+                        -- เลือกตำแหน่ง --
+                    </option>
+<option value="PAYMENT">
+                        PAYMENT
+                    </option>
+<option value="TELESALES">
+                        TELESALES
+                    </option>
+<option value="WITHDRAW">
+                        WITHDRAW
+                    </option>
+</select>
+<label>
+                    เวลาพักเบรก
+                </label>
+<select id="brakeTime">
+<option value="">
+                        -- เลือกเวลา --
+                    </option>
+<option data-image="images/15.jpg" value="15 นาที">
+                        15 นาที
+                    </option>
+<option data-image="images/30.jpg" value="30 นาที">
+                        30 นาที
+                    </option>
+<option data-image="images/45.jpg" value="45 นาที">
+                        45 นาที
+                    </option>
+<option data-image="images/60.jpg" value="60 นาที">
+                        60 นาที
+                    </option>
+<option data-image="images/75.jpg" value="75 นาที">
+                        75 นาที
+                    </option>
+<option data-image="images/90.jpg" value="90 นาที">
+                        90 นาที
+                    </option>
+<option data-image="images/OUT.jpg" value="ทำงานนอกสถานที่">
+                        ทำงานนอกสถานที่
+                    </option>
+</select>
+<label>
+                    เวลาเริ่มเบรก
+                </label>
+<input id="brakeStartTime" placeholder="เช่น 12.00" type="text"/>
+<label>
+                    เวลาเลิกพัก
+                </label>
+<input id="brakeEndTime" placeholder="เวลาจะคำนวณอัตโนมัติ" readonly="" type="text"/>
+</div>
+<button class="primary" onclick="saveBrake()" type="button">
+                เริ่มพักเบรก
+            </button>
+</section>
+<!-- ==========================
+             ช่องที่ 2 : ผลลัพธ์
+        ========================== -->
+<section class="result-column">
+<div class="result-box" id="brakeResult" style="display:none;"></div>
+</section>
+<!-- ==========================
+             ช่องที่ 3 : รูปภาพ
+        ========================== -->
+<section class="image-card">
+<img alt="Brake" id="brakeImage" src="images/default.jpg"/>
+</section>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

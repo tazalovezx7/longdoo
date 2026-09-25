@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONGDOODI - COMMISSION</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="COMMISSION">
+
+<nav class="top-menu">
+    <a class="menu-btn" data-page="webPage" href="link.html#webPage">LINK WEB</a>
+    <a class="menu-btn" data-page="brakePage" href="link.html#brakePage">BRAKE</a>
+    <a class="menu-btn" data-page="FreeGame" href="link.html#FreeGame">GAME X5</a>
+    <a class="menu-btn" data-page="stepover" href="link.html#stepover">STEP OVER</a>
+    <a class="menu-btn" data-page="Baccarat" href="link.html#Baccarat">BACCARAT 3 CARD</a>
+    <a class="menu-btn" data-page="Baccarat2" href="link.html#Baccarat2">BACCARAT LOSE 1</a>
+    <a class="menu-btn" data-page="Baccarat3" href="link.html#Baccarat3">BACCARAT 10 STEAK</a>
+    <a class="menu-btn" data-page="COMMISSION" href="link.html#COMMISSION">COMMISSION & LOSSES</a>
+</nav>
+
+<main class="container">
+<div id="COMMISSION">
+<div class="layout two-column">
+<section class="card">
+<p class="eyebrow">
+                LONGDOODI
+            </p>
+<h1>
+                COMMISSION & LOSSES
+            </h1>
+<div class="form-group">
+<label>
+                    คำนวณค่าคอมและยอดเสีย
+                </label>
+<select id="commissionMode">
+    <option value="commission">ค่าคอม 99AUTO</option>
+    <option value="commission88">ค่าคอม 88ALFA</option>
+    <option value="loss">ยอดเสีย 99AUTO</option>
+</select>
+</div>
+
+<div id="commissionTool">
+    <div id="legacyCommissionTool">
+        <div class="form-group">
+            <label>
+                                คาสิโน %
+                            </label>
+            <select id="casino">
+                <option value="0.2">0.2%</option>
+                <option value="0.4">0.4%</option>
+                <option value="0.5">0.5%</option>
+                <option value="0.6">0.6%</option>
+                <option value="0.7">0.7%</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="commission88Tool" style="display:none;">
+        <div class="form-group">
+            <label>
+                                ระดับ %
+                            </label>
+            <select id="commission88Rate">
+                <option value="0.2">0.2% (Normal)</option>
+                <option value="0.4">0.4%</option>
+                <option value="0.5">0.5%</option>
+                <option value="0.6">0.6%</option>
+                <option value="0.7">0.7%</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div id="lossTool" style="display:none;">
+    <div class="form-group">
+        <p style="margin: 0 0 10px; color: #666;">
+            คำนวณตามยอดเสียรวมในแต่ละประเภท โดยอัตโนมัติ
+            <br>
+            100 - 10,000 = 3%
+            <br>
+            10,001 ขึ้นไป = 5%
+        </p>
+    </div>
+</div>
+
+<label>
+                    วางข้อมูล
+                </label>
+<textarea id="commissionData">btgaming
+359680
+359680
+-14296
+
+pg
+520000
+500000
+-10000
+
+sbo
+800000
+790000
+15000
+
+yeekee
+50000
+45000
+-2000</textarea>
+<div class="actions">
+<button class="primary" onclick="calculateCommission()">
+
+                    คำนวณ
+
+                </button>
+<button class="secondary" onclick="clearCommission()">
+
+                    ล้าง
+
+                </button>
+</div>
+</section>
+<section class="result-column">
+<div class="result-box">
+    <div class="form-group">
+        <label>
+            ช่วงเวลา
+        </label>
+        <select id="dateRangePreset">
+            <option value="custom">กำหนดเอง</option>
+            <option value="thisWeek">สัปดาห์นี้</option>
+            <option value="lastWeek">สัปดาห์ก่อน</option>
+            <option value="thisMonth">เดือนนี้</option>
+        </select>
+    </div>
+
+    <div id="dateControlsCommission" class="form-group">
+        <label>
+            วันที่เริ่มต้น
+        </label>
+        <input id="startDate" type="date"/>
+        <label>
+            วันที่สิ้นสุด
+        </label>
+        <input id="endDate" type="date"/>
+    </div>
+
+    <div id="dateControlsLoss" class="form-group" style="display:none;">
+        <label>
+            วันที่เริ่มต้น
+        </label>
+        <input id="lossStartDate" type="date"/>
+        <label>
+            วันที่สิ้นสุด
+        </label>
+        <input id="lossEndDate" type="date"/>
+    </div>
+
+    <div id="commissionResult" style="display:none;">
+    </div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

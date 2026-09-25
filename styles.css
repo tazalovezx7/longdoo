@@ -1,19 +1,23 @@
 /* ===================================================
-   1. พื้นหลังเว็บไซต์
+   1. พื้นฐาน
 =================================================== */
 
-body {
-
-  margin: 0;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  background: linear-gradient(135deg, #eef2ff, #f8fafc);
-
-  color:#1f2937;
-
+* {
+  box-sizing: border-box;
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: #1f2937;
+}
 
 
 /* ===================================================
@@ -21,511 +25,1143 @@ body {
 =================================================== */
 
 .container {
+  width: 100%;
+  min-height: 100vh;
 
-  min-height:100vh;
+  padding: 100px 24px 40px;
 
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  padding:24px;
-
-  box-sizing:border-box;
-
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 
+/* ===================================================
+   3. PAGE
+=================================================== */
+
+#webPage,
+#brakePage,
+#FreeGame,
+#stepover,
+#Baccarat,
+#Baccarat2,
+#Baccarat3,
+#bonusTime,
+#bonusPoster,
+#COMMISSION {
+  width: 100%;
+}
+
 
 /* ===================================================
-   3. Layout สองกล่อง
+   4. Layout หลัก 3 กล่อง
 =================================================== */
 
 .layout {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
 
-  display:flex;
+  display: grid;
 
-  justify-content:center;
+  /*
+    ทำให้ 3 กล่องกว้างเท่ากัน
+  */
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
 
-  align-items:stretch;
+  gap: 24px;
 
-  gap:24px;
+  /*
+    ไม่ให้ grid ยืดกล่องตามกล่องอื่น
+  */
+  align-items: start;
+}
 
-  width:100%;
+.bonus-layout {
+  display: block;
+  max-width: 1600px;
+}
 
-  max-width:1100px;
+.bonus-card {
+  padding: 28px 22px 32px;
+}
 
+.bonus-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -8px 0 22px;
+}
+
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+  border: 1px solid #c7d2fe;
+  color: #312e81;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bonus-game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.bonus-game-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bonus-game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+}
+
+.bonus-game-image {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #111827;
+}
+
+.bonus-poster-card {
+  background-image:
+    linear-gradient(rgba(5, 6, 9, 0.25), rgba(5, 6, 9, 0.42)),
+    var(--bonus-background, url("images/พื้นหลัง1.jpg")),
+    linear-gradient(145deg, #17120b, #050609 68%);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  border: 1px solid #8b650d;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.bonus-poster-heading {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding-top: 12px;
+}
+
+.bonus-poster-heading > span {
+  color: #ffd45a;
+  text-align: center;
+  font-size: clamp(46px, 7vw, 96px);
+  letter-spacing: 0.02em;
+  font-weight: 900;
+  line-height: 0.95;
+  text-shadow:
+    0 2px 0 #fff1a8,
+    0 5px 0 #d88905,
+    0 9px 0 #7c2d12,
+    0 14px 18px rgba(0, 0, 0, 0.72);
+  transform: perspective(260px) rotateX(8deg);
+}
+
+.bonus-poster-heading strong {
+  padding: 2px 28px;
+  border-top: 2px solid #d49b00;
+  border-bottom: 2px solid #d49b00;
+  color: #f3f4f6;
+  font-size: clamp(22px, 3vw, 38px);
+  letter-spacing: 0.08em;
+}
+
+.bonus-poster-heading > small {
+  color: #fef3c7;
+  font-size: 15px;
+}
+
+.bonus-poster-heading time {
+  padding: 11px 34px;
+  border: 3px solid #fbbf24;
+  border-radius: 8px;
+  background: rgba(3, 7, 18, 0.82);
+  color: #fef08a;
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 800;
+  text-shadow: 0 2px 3px #000;
+  box-shadow: 0 5px 0 #7c2d12, 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.bonus-poster-section-title {
+  width: max-content;
+  margin: 0 auto 8px;
+  padding: 4px 26px;
+  border: 2px solid #d49b00;
+  border-radius: 999px;
+  background: #17120b;
+  color: #fbbf24;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.bonus-poster-section-title span {
+  color: #fff;
+  font-size: 14px;
+}
+
+.bonus-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bonus-poster-item {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 2px solid #d49b00;
+  border-radius: 12px;
+  background: #160d08;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+}
+
+.bonus-poster-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.bonus-poster-number {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 5px;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  background: #111827;
+  color: #fff;
+  font-weight: 800;
+}
+
+.bonus-poster-caption {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px 11px;
+  color: #fff;
+  font-size: 30px;
+}
+
+.bonus-poster-caption strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bonus-poster-caption span {
+  color: #fbbf24;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.bonus-poster-caption b {
+  float: right;
+  color: #fff;
+  font-size: 32px;
+}
+
+.bonus-poster-brand {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 26px auto 4px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.bonus-poster-logo-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #f8c744;
+  font-size: clamp(24px, 4vw, 52px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 2px 3px 0 #8a5300, 0 0 16px rgba(251, 191, 36, 0.4);
+}
+
+.bonus-poster-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.bonus-poster-actions button {
+  min-height: 52px;
+  min-width: 190px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+#copyBonusPosterStatus {
+  min-height: 16px;
+  color: #fef08a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.bonus-poster-brand-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.bonus-poster-brand-bottom img {
+  display: block;
+  width: min(450px, 82%);
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.28));
+}
+
+.bonus-game-info {
+  padding: 14px 12px 16px;
+}
+
+.bonus-game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bonus-provider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.bonus-game-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #111827;
+  min-height: 42px;
+}
+
+.bonus-game-rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.bonus-rate-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bonus-rate-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #059669;
 }
 
 
-
 /* ===================================================
-   4. กล่องฟอร์ม
+   5. กล่องฟอร์ม
 =================================================== */
 
 .card {
+  width: 100%;
+  min-width: 0;
 
-  width:560px;
+  background: #ffffff;
 
-  background:#ffffff;
+  padding: 30px;
 
-  padding:30px;
+  border-radius: 24px;
 
-  border-radius:24px;
+  border: 1px solid #e5e7eb;
 
-  box-shadow:0 16px 40px rgba(79,70,229,.12);
+  box-shadow:
+    0 16px 40px rgba(79, 70, 229, 0.12);
 
-  box-sizing:border-box;
-
+  box-sizing: border-box;
 }
 
 
-
 /* ===================================================
-   5. หัวข้อเล็ก
+   6. Eyebrow
 =================================================== */
 
 .eyebrow {
+  margin: 0 0 10px;
 
-  margin:0 0 12px;
+  color: #4f46e5;
 
-  color:#4f46e5;
+  font-size: 14px;
 
-  font-size:14px;
+  font-weight: bold;
 
-  font-weight:bold;
+  letter-spacing: 0.25em;
 
-  letter-spacing:.25em;
-
+  text-align: center;
 }
 
 
-
 /* ===================================================
-   6. หัวข้อใหญ่
+   7. หัวข้อ
 =================================================== */
 
 h1 {
+  margin: 0 0 28px;
 
-  margin:0 0 30px;
+  text-align: center;
 
-  text-align:center;
+  font-size: 30px;
 
-  font-size:32px;
+  line-height: 1.25;
 
-  color:#111827;
-
+  color: #111827;
 }
 
 
-
 /* ===================================================
-   7. กลุ่มช่องกรอก
+   8. Form Group
 =================================================== */
 
 .form-group {
+  width: 100%;
 
-  display:flex;
+  display: flex;
+  flex-direction: column;
 
-  flex-direction:column;
-
-  margin-bottom:24px;
-
+  margin-bottom: 20px;
 }
 
 
-
 /* ===================================================
-   8. Label
+   9. Label
 =================================================== */
 
 .form-group label {
+  margin-top: 4px;
+  margin-bottom: 8px;
 
-  margin-bottom:8px;
+  font-weight: 600;
 
-  font-weight:600;
-
-  color:#374151;
-
+  color: #374151;
 }
 
 
-
 /* ===================================================
-   9. Input และ Select
+   10. Input / Select / Textarea
 =================================================== */
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea,
+textarea {
+  width: 100%;
 
+  border: 1px solid #d1d5db;
 
-  width:100%;
+  border-radius: 12px;
 
-  height:50px;
+  font-family: inherit;
 
-  padding:0 16px;
+  font-size: 16px;
 
-  box-sizing:border-box;
+  background: #ffffff;
 
+  color: #1f2937;
 
-  border:1px solid #d1d5db;
+  outline: none;
 
-  border-radius:12px;
-
-
-  font-size:16px;
-
-  background:white;
-
-
-  outline:none;
-
-  transition:.2s;
-
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 
+/* Input / Select */
+
+.form-group input,
+.form-group select {
+  height: 50px;
+
+  padding: 0 16px;
+}
+
+
+/* Textarea */
+
+.form-group textarea,
+textarea {
+  padding: 14px 16px;
+
+  resize: vertical;
+}
+
+
+/* Focus */
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus,
+textarea:focus {
+  border-color: #4f46e5;
 
-
-  border-color:#4f46e5;
-
-  box-shadow:0 0 0 3px rgba(79,70,229,.15);
-
-
+  box-shadow:
+    0 0 0 3px rgba(79, 70, 229, 0.15);
 }
-
 
 
 /* ===================================================
-   10. ปุ่ม
+   11. ปุ่ม
 =================================================== */
 
 .actions {
+  width: 100%;
 
+  display: flex;
 
-  display:flex;
+  justify-content: center;
 
-  justify-content:center;
+  align-items: center;
 
-  gap:16px;
+  gap: 14px;
 
-  margin-top:30px;
-
-
+  margin-top: 28px;
 }
-
 
 
 button {
+  min-width: 140px;
 
+  height: 48px;
 
-  width:140px;
+  padding: 0 22px;
 
-  height:48px;
+  border: none;
 
-  border:none;
+  border-radius: 999px;
 
-  border-radius:999px;
+  font-family: inherit;
 
+  font-size: 16px;
 
-  font-size:16px;
+  font-weight: 600;
 
-  font-weight:600;
+  cursor: pointer;
 
-
-  cursor:pointer;
-
-  transition:.2s;
-
-
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
-
 
 
 button:hover {
-
-  transform:translateY(-2px);
-
+  transform: translateY(-2px);
 }
-
 
 
 button.primary {
+  background: #4f46e5;
 
-  background:#4f46e5;
+  color: #ffffff;
 
-  color:white;
-
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.20);
 }
 
+
+button.primary:hover {
+  background: #4338ca;
+}
 
 
 button.secondary {
+  background: #e0e7ff;
 
-  background:#e0e7ff;
-
-  color:#3730a3;
-
+  color: #3730a3;
 }
 
 
+button.secondary:hover {
+  background: #c7d2fe;
+}
+
 
 /* ===================================================
-   11. กล่องผลลัพธ์
+   12. Result Column
+=================================================== */
+
+.result-column {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+  /*
+    สำคัญ
+    ไม่ให้กล่องผลลัพธ์ไปบังคับความสูง
+  */
+  align-self: start;
+}
+
+
+/* ===================================================
+   13. Result Box
 =================================================== */
 
 .result-box {
+  width: 100%;
+  min-width: 0;
 
+  margin: 0;
 
-  margin-top:30px;
+  padding: 26px;
 
+  background: #ffffff;
 
-  padding:20px;
+  border: 1px solid #e5e7eb;
 
+  border-radius: 24px;
 
-  background:#f8fafc;
+  box-shadow:
+    0 16px 40px rgba(79, 70, 229, 0.12);
 
+  line-height: 1.8;
 
-  border:1px solid #e5e7eb;
+  font-size: 16px;
 
+  overflow-wrap: anywhere;
 
-  border-radius:16px;
+  word-break: break-word;
 
-
-  line-height:1.8;
-
-
-  font-size:16px;
-
-
+  /*
+    ป้องกันการยืดแปลก ๆ
+  */
+  align-self: flex-start;
 }
 
+
+.result-box h2 {
+  margin: 0 0 18px;
+
+  color: #111827;
+
+  line-height: 1.4;
+}
 
 
 .result-box a {
+  color: #4f46e5;
 
+  font-weight: bold;
 
-  color:#4f46e5;
+  text-decoration: none;
 
-  font-weight:bold;
-
-  text-decoration:none;
-
-
+  overflow-wrap: anywhere;
 }
 
 
+.result-box a:hover {
+  text-decoration: underline;
+}
 
 
 /* ===================================================
-   12. กล่องรูป
+   14. กล่องรูป
 =================================================== */
 
 .image-card {
+  width: 100%;
+  min-width: 0;
 
+  background: #ffffff;
 
-  width:560px;
+  padding: 12px;
 
+  border-radius: 24px;
 
-  background:white;
+  border: 1px solid #e5e7eb;
 
+  box-shadow:
+    0 16px 40px rgba(79, 70, 229, 0.12);
 
-  padding: 15px;
+  position: relative;
 
+  display: flex;
 
-  border-radius:26px;
+  justify-content: center;
 
+  align-items: flex-start;
 
-  box-shadow:0 16px 40px rgba(79,70,229,.12);
+  overflow: hidden;
 
-
-  box-sizing:border-box;
-
-
-  position:relative;
-
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-
+  /*
+    ให้กล่องรูปไม่ถูก grid ยืด
+  */
+  align-self: start;
 }
 
 
-
 /* ===================================================
-   13. รูปภาพ
+   15. Canvas
 =================================================== */
 
-.image-card img {
+#canvasImage {
+  width: 100%;
 
+  height: auto;
 
-  width:100%;
+  display: block;
 
+  max-width: 100%;
 
-  max-height:700px;
-
-
-  object-fit:contain;
-
-
-  border-radius:16px;
-
-
-  display:block;
-
-
+  border-radius: 16px;
 }
 
 
-
 /* ===================================================
-   14. ข้อความทับบนรูป
+   16. รูป Brake
 =================================================== */
 
+#brakeImage {
+  display: block;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  height: auto;
+
+  margin: 0 auto;
+
+  border-radius: 16px;
+
+  object-fit: contain;
+}
+
+
+/* ===================================================
+   17. Image Text
+=================================================== */
 
 #imageText {
+  position: absolute;
 
+  top: 40px;
+  left: 40px;
 
-  position:absolute;
+  max-width: calc(100% - 80px);
 
+  background: rgba(255, 255, 255, 0.92);
 
-  top:60px;
+  padding: 12px 20px;
 
+  border-radius: 14px;
 
-  left:60px;
+  font-size: 18px;
 
+  font-weight: bold;
 
+  line-height: 1.6;
 
-  background:rgba(255,255,255,.9);
+  color: #111827;
 
-
-  padding:15px 25px;
-
-
-  border-radius:14px;
-
-
-  font-size:20px;
-
-
-  font-weight:bold;
-
-
-  line-height:1.8;
-
-
-  color:#111827;
-
-
-  z-index:5;
-
-
+  z-index: 5;
 }
-
 
 
 /* ===================================================
-   15. Responsive
+   18. Top Menu
 =================================================== */
 
+.top-menu {
+  position: fixed;
 
-@media(max-width:900px){
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  min-height: 72px;
+
+  padding: 12px 20px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border-bottom: 1px solid #e5e7eb;
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  z-index: 9999;
+}
 
 
-.layout {
+/* ===================================================
+   19. Menu Button
+=================================================== */
+
+.menu-btn {
+  width: auto;
+
+  min-width: 125px;
+
+  height: 42px;
+
+  padding: 0 18px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  background: #e5e7eb;
+
+  color: #374151;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
 
 
-  flex-direction:column;
+.menu-btn:hover {
+  background: #2563eb;
 
-  align-items:center;
+  color: #ffffff;
 
+  transform: translateY(-1px);
+}
+
+
+.menu-btn.active {
+  background: #4f46e5;
+
+  color: #ffffff;
+}
+
+
+/* ===================================================
+   20. ปุ่มใน Card ที่ไม่ได้อยู่ใน actions
+=================================================== */
+
+.card > button.primary,
+.card > button.secondary {
+  display: block;
+
+  margin: 0 auto;
+}
+
+
+/* ===================================================
+   21. Commission
+=================================================== */
+
+#commissionData {
+  width: 100% !important;
+
+  min-height: 150px;
+
+  height: 150px;
+
+  padding: 14px;
+
+  resize: vertical;
+}
+
+/* ===================================================
+   22. Responsive
+=================================================== */
+
+/*
+   Tablet
+*/
+@media (max-width: 1150px) {
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+  }
+
+  /*
+    กล่องรูปไปอยู่แถวใหม่
+  */
+  .image-card {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    max-width: 700px;
+
+    justify-self: center;
+  }
 
 }
 
 
+/*
+   Mobile
+*/
+@media (max-width: 700px) {
 
-.card,
-.image-card {
+  .container {
+    padding: 100px 16px 30px;
+  }
 
+  .layout {
+    display: flex;
 
-  width:100%;
+    flex-direction: column;
 
-  max-width:560px;
+    gap: 20px;
 
+    width: 100%;
+  }
 
+  .card,
+  .result-column,
+  .image-card {
+    width: 100%;
+
+    max-width: none;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .result-box {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 26px;
+
+    margin-bottom: 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .card > button.primary,
+  .card > button.secondary {
+    width: 100%;
+
+    margin-top: 10px;
+  }
+
+  .top-menu {
+    min-height: 82px;
+
+    padding: 8px;
+
+    gap: 6px;
+
+    overflow-y: auto;
+  }
+
+  .menu-btn {
+    min-width: 100px;
+
+    height: 36px;
+
+    padding: 0 12px;
+
+    font-size: 12px;
+  }
+
+  #imageText {
+    top: 20px;
+
+    left: 20px;
+
+    max-width: calc(100% - 40px);
+
+    padding: 10px 14px;
+
+    font-size: 14px;
+  }
+
+  .bonus-poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bonus-poster-caption {
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .bonus-poster-caption b {
+    font-size: 15px;
+  }
 }
 
 
+/*
+   จอเล็กมาก
+*/
+@media (max-width: 450px) {
 
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card,
+  .result-box {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .form-group input,
+  .form-group select {
+    height: 48px;
+
+    font-size: 15px;
+  }
 }
 
+/* ===================================================
+   LONGDOODI - แยกหน้า
+   =================================================== */
 
-
-@media(max-width:600px){
-
-
-.card,
-.image-card {
-
-
- padding:20px;
-
-
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 
-
-
-h1 {
-
-
- font-size:26px;
-
-
+.menu-btn:visited {
+  color: #374151;
 }
 
-
-
-.actions {
-
-
- flex-direction:column;
-
-
+.menu-btn.active,
+.menu-btn.active:visited {
+  color: #ffffff;
 }
 
-
-
-button {
-
-
- width:100%;
-
-
+.landing-body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
 }
 
-
-
-#imageText {
-
-
- top:30px;
-
- left:30px;
-
-
- font-size:15px;
-
-
+.landing-logo {
+  display: inline-block;
+  color: #4f46e5;
+  text-decoration: none;
+  font-size: clamp(48px, 10vw, 110px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: transform .2s ease, color .2s ease, text-shadow .2s ease;
+  cursor: pointer;
 }
 
-
-
+.landing-logo:hover {
+  color: #4338ca;
+  transform: scale(1.04);
+  text-shadow: 0 12px 30px rgba(79, 70, 229, 0.20);
 }
+
+.landing-logo:visited {
+  color: #4f46e5;
+}
+
+.bonus-poster-card {
+  background-image:
+    linear-gradient(rgba(5, 6, 9, 0.25), rgba(5, 6, 9, 0.42)),
+    var(--bonus-background, url("images/พื้นหลัง1.jpg"));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
